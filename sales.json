@@ -1,0 +1,134 @@
+[
+    {
+        "bill_number": "B001",
+        "date": "2026-12-23",
+        "customer_name": "Ravi",
+        "items": [
+            {
+                "product_id": "P101",
+                "name": "Milk",
+                "category": "Dairy",
+                "quantity": 2,
+                "price": 50.0
+            },
+            {
+                "product_id": "P102",
+                "name": "Bread",
+                "category": "Bakery",
+                "quantity": 1,
+                "price": 40.0
+            }
+        ],
+        "subtotal": 140.0,
+        "discount": 0.0,
+        "tax": 7.0,
+        "total": 147.0
+    },
+    {
+        "bill_number": "B002",
+        "date": "2026-12-23",
+        "customer_name": "Anita",
+        "items": [
+            {
+                "product_id": "P103",
+                "name": "Rice 5kg",
+                "category": "Grocery",
+                "quantity": 1,
+                "price": 400.0
+            },
+            {
+                "product_id": "P101",
+                "name": "Milk",
+                "category": "Dairy",
+                "quantity": 3,
+                "price": 50.0
+            }
+        ],
+        "subtotal": 550.0,
+        "discount": 50.0,
+        "tax": 25.0,
+        "total": 525.0
+    },
+    {
+        "bill_number": "B003",
+        "date": "2026-12-23",
+        "customer_name": "Kiran",
+        "items": [
+            {
+                "product_id": "P106",
+                "name": "Biscuits",
+                "category": "Snacks",
+                "quantity": 6,
+                "price": 30.0
+            },
+            {
+                "product_id": "P105",
+                "name": "Bath Soap",
+                "category": "Personal Care",
+                "quantity": 2,
+                "price": 35.0
+            }
+        ],
+        "subtotal": 250.0,
+        "discount": 0.0,
+        "tax": 12.5,
+        "total": 262.5
+    },
+    {
+        "bill_number": "B004",
+        "date": "2026-12-23",
+        "customer_name": "Meera",
+        "items": [
+            {
+                "product_id": "P103",
+                "name": "Rice 5kg",
+                "category": "Grocery",
+                "quantity": 2,
+                "price": 400.0
+            },
+            {
+                "product_id": "P102",
+                "name": "Bread",
+                "category": "Bakery",
+                "quantity": 4,
+                "price": 40.0
+            }
+        ],
+        "subtotal": 960.0,
+        "discount": 96.0,
+        "tax": 43.2,
+        "total": 907.2
+    },
+    {
+        "bill_number": "B005",
+        "date": "2026-12-23",
+        "customer_name": "Arjun",
+        "items": [
+            {
+                "product_id": "P101",
+                "name": "Milk",
+                "category": "Dairy",
+                "quantity": 4,
+                "price": 50.0
+            },
+            {
+                "product_id": "P104",
+                "name": "Eggs (12 pack)",
+                "category": "Dairy",
+                "quantity": 1,
+                "price": 84.0
+            },
+            {
+                "product_id": "P106",
+                "name": "Biscuits",
+                "category": "Snacks",
+                "quantity": 2,
+                "price": 30.0
+            }
+        ],
+        "subtotal": 344.0,
+        "discount": 0.0,
+        "tax": 17.2,
+        "total": 361.2
+    }
+]

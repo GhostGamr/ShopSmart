@@ -1,0 +1,7 @@
+product_id,name,category,price,quantity
+P101,Milk,Dairy,50.0,25
+P102,Bread,Bakery,40.0,7
+P103,Rice 5kg,Grocery,400.0,12
+P104,Eggs (12 pack),Dairy,84.0,4
+P105,Bath Soap,Personal Care,35.0,30
+P106,Biscuits,Snacks,30.0,9
