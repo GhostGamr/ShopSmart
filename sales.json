@@ -130,5 +130,30 @@
         "discount": 0.0,
         "tax": 17.2,
         "total": 361.2
+    },
+    {
+        "bill_number": "B006",
+        "customer_name": "hrm",
+        "customer_phone": "1231231231",
+        "items": [
+            {
+                "product_id": "P001",
+                "name": "Rice 5kg",
+                "category": "Grocery",
+                "price": 450.0,
+                "quantity": 10
+            },
+            {
+                "product_id": "P003",
+                "name": "Mixer Grinder",
+                "category": "Appliances",
+                "price": 2499.0,
+                "quantity": 2
+            }
+        ],
+        "subtotal": 9498.0,
+        "discount": 949.8,
+        "tax": 1538.68,
+        "total": 10086.88
     }
 ]

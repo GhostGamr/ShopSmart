@@ -1,11 +1,12 @@
 """ShopSmart - Product Inventory Management module.
 
-Run directly:        python inventory.py
+The only module that reads or writes products.csv.
+Start the program:   python main.py
 Use in other files:  from inventory import Inventory
 """
 import csv  # part of Python itself, nothing to install
 
-FILE_NAME = "inventory.csv"
+PRODUCTS_FILE = "products.csv"
 LOW_STOCK_LIMIT = 10
 FIELDS = ["product_id", "name", "category", "price", "quantity"]
 
@@ -19,16 +20,16 @@ def check_text(value, label):
     return value
 
 
-def check_price(value):
-    """Price must be a number that is 0 or more."""
+def check_amount(value, label="Price"):
+    """Return value as a number that is 0 or more (prices, totals, tax)."""
     try:
-        price = float(value)
-    except ValueError:
-        raise ValueError("Price must be a number.")
+        amount = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(label + " must be a number.")
     # This form also rejects 'nan' and 'inf', which float() accepts
-    if not 0 <= price < float("inf"):
-        raise ValueError("Price cannot be negative or infinite.")
-    return price
+    if not 0 <= amount < float("inf"):
+        raise ValueError(label + " cannot be negative or infinite.")
+    return amount
 
 
 def check_quantity(value):
@@ -50,7 +51,7 @@ class Product:
         self.product_id = check_text(product_id, "Product ID").upper()
         self.name = check_text(name, "Name")
         self.category = check_text(category, "Category").title()
-        self.price = check_price(price)
+        self.price = check_amount(price)
         self.quantity = check_quantity(quantity)
 
     def to_dict(self):
@@ -67,7 +68,7 @@ class Product:
 class Inventory:
     """Holds all products in a dictionary: {product_id: Product}."""
 
-    def __init__(self, file_name=FILE_NAME):
+    def __init__(self, file_name=PRODUCTS_FILE):
         self.file_name = file_name
         self.products = {}
 
@@ -97,7 +98,7 @@ class Inventory:
         if product is None:
             raise ValueError("Product not found.")
         # Check both values first, so a bad input changes nothing
-        new_price = product.price if price is None else check_price(price)
+        new_price = product.price if price is None else check_amount(price)
         new_quantity = product.quantity if quantity is None else check_quantity(quantity)
         product.price = new_price
         product.quantity = new_quantity
@@ -189,7 +190,7 @@ def add_menu(inventory):
         return
     name = ask("Name: ", lambda v: check_text(v, "Name"))
     category = ask("Category: ", lambda v: check_text(v, "Category"))
-    price = ask("Price: ", check_price)
+    price = ask("Price: ", check_amount)
     quantity = ask("Quantity: ", check_quantity)
     inventory.add_product(product_id, name, category, price, quantity)
     inventory.save()
@@ -229,19 +230,8 @@ def category_menu(inventory):
         display(groups[category])
 
 
-def main():
-    inventory = Inventory()
-    try:
-        if inventory.load():
-            print("Loaded", len(inventory.products), "products from", FILE_NAME)
-        else:
-            print("No saved file yet. Starting with an empty inventory.")
-    except (ValueError, OSError) as error:
-        # Stop here so that a later save cannot overwrite the file
-        print("Could not load", FILE_NAME, "-", error)
-        print("Fix the file and run the program again.")
-        return
-
+def inventory_menu(inventory):
+    """Menu for an inventory that is already loaded."""
     while True:
         print("\n===== ShopSmart Inventory =====")
         print("1. Add product")
@@ -252,7 +242,7 @@ def main():
         print("6. Category-wise display")
         print("7. Save inventory")
         print("8. Reload inventory")
-        print("0. Exit")
+        print("0. Back")
         choice = input("Choice: ").strip()
 
         try:
@@ -278,7 +268,7 @@ def main():
                     print("No saved file found.")
             elif choice == "0":
                 inventory.save()
-                print("Saved. Goodbye!")
+                print("Saved.")
                 break
             else:
                 print("Invalid choice. Enter a number from 0 to 8.")
@@ -286,8 +276,3 @@ def main():
             print("Error:", error)
         except OSError as error:
             print("File error:", error, "(is the CSV open in Excel?)")
-
-
-# Runs the menu only when this file is run directly, not when imported
-if __name__ == "__main__":
-    main()
