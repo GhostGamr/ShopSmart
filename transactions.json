@@ -1,0 +1,31 @@
+[
+    {
+        "bill_number": "BILL0001",
+        "customer": {
+            "name": "hrm",
+            "phone": "1231231231"
+        },
+        "items": [
+            {
+                "product_id": "P001",
+                "name": "Rice 5kg",
+                "category": "Grocery",
+                "price": 450.0,
+                "quantity": 10,
+                "line_total": 4500.0
+            },
+            {
+                "product_id": "P003",
+                "name": "Mixer Grinder",
+                "category": "Appliances",
+                "price": 2499.0,
+                "quantity": 2,
+                "line_total": 4998.0
+            }
+        ],
+        "subtotal": 9498.0,
+        "discount": 949.8,
+        "tax": 1538.68,
+        "total": 10086.88
+    }
+]
